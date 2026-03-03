@@ -1,13 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
--->
+<?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
     <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+        SQLite WAL and SHM are ephemeral transaction-log files.
+        Backing them up and restoring them alongside a checkpointed main DB
+        produces an inconsistent database — Room will throw SQLiteDatabaseCorruptException
+        on the first open after restore. Always exclude them.
+    -->
+    <exclude domain="database" path="task_database-wal" />
+    <exclude domain="database" path="task_database-shm" />
+
+    <!--
+        Timer SharedPrefs are device-ephemeral state (task ID, start epoch, pause state).
+        Restoring them without a running TimerService causes the ViewModel to render
+        a phantom timer the user can never stop. Exclude from all backups.
+    -->
+    <exclude domain="sharedpref" path="timer_prefs.xml" />
 </full-backup-content>

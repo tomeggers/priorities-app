@@ -2,6 +2,25 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Notifications (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- API 31-32: SCHEDULE_EXACT_ALARM is the only exact-alarm permission available.
+         Capped at maxSdkVersion=32 so it is NOT requested on API 33+ where it would
+         require the user to manually grant it from Settings > Special app access. -->
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <!-- API 33+: USE_EXACT_ALARM is auto-granted for scheduling apps (task reminders
+         qualify) and cannot be revoked by the user. Ignored on API < 33. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Wake the device to deliver notifications -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Required to start a foreground service -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Required for foregroundServiceType="specialUse" on API 34+ -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -11,6 +30,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Priorities">
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -18,10 +38,41 @@
             android:theme="@style/Theme.Priorities">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Receiver that fires reminder notifications -->
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="false" />
+
+        <!-- Receiver that re-schedules alarms after a device reboot.
+             exported="true" is required so the OS can deliver the BOOT_COMPLETED
+             system broadcast. The RECEIVE_BOOT_COMPLETED permission declaration is
+             the access-control mechanism; exported=false would silently block
+             delivery on some OEM ROMs (Xiaomi MIUI, some Samsung variants). -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Foreground service that manages the task timer.
+             specialUse is the correct type for a stopwatch/timer with no matching
+             built-in type. Requires FOREGROUND_SERVICE_SPECIAL_USE permission and
+             a <property> declaration explaining the use case for Play Store review. -->
+        <service
+            android:name=".TimerService"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="This foreground service runs a stopwatch to track time spent on user-defined tasks. No built-in foreground service type (dataSync, mediaPlayback, location, etc.) applies to a stopwatch use case." />
+        </service>
+
     </application>
 
 </manifest>

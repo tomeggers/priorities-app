@@ -13,3 +13,18 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Release signing — NEVER commit the keystore or its credentials
+keystore.properties
+*.keystore
+*.jks
+
+# Claude Code dev tool data
+.claude/
+
+# Kotlin build tool cache
+.kotlin/
+
+# JVM crash and replay logs
+hs_err_pid*.log
+replay_pid*.log

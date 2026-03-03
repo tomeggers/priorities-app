@@ -1,3 +1,208 @@
 <resources>
-    <string name="app_name">priorities</string>
+    <string name="app_name">Prioritise</string>
+
+    <!-- Notification channels -->
+    <string name="notif_channel_reminders_name">Task Reminders</string>
+    <string name="notif_channel_reminders_desc">Reminders for your scheduled tasks</string>
+    <string name="notif_channel_timer_name">Timer</string>
+    <string name="notif_channel_timer_desc">Shows while a task timer is running</string>
+    <string name="notif_channel_inactivity_name">Inactivity Reminders</string>
+    <string name="notif_channel_inactivity_desc">Reminds you to check your tasks if you haven\'t opened the app in a while</string>
+
+    <!-- Notifications -->
+    <string name="notif_reminder_title">Task Reminder</string>
+    <string name="notif_reminder_fallback_title">Task reminder</string>
+    <string name="notif_inactivity_title">Don\'t forget your tasks!</string>
+    <string name="notif_inactivity_text">You haven\'t opened Prioritise in a couple of days. Check what\'s due!</string>
+    <string name="notif_inactivity_big_text">You haven\'t opened Prioritise in a couple of days. Any tasks due soon?</string>
+
+    <!-- Notification permission dialog -->
+    <string name="notif_permission_dialog_title">Enable Notifications</string>
+    <string name="notif_permission_dialog_message">Prioritise uses notifications to remind you when tasks are due. Without this permission, task reminders won\'t appear.</string>
+    <string name="notif_permission_allow">Allow</string>
+    <string name="notif_permission_no_thanks">No thanks</string>
+    <string name="notif_disabled_toast">Notifications are disabled. Reminders will not appear.</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Something went wrong. Please try again.</string>
+    <string name="error_alarm_revoked">Exact alarm permission is off. Reminders may arrive late. Re-enable it in Settings \u2192 Special app access \u2192 Alarms &amp; reminders.</string>
+
+    <!-- Common actions -->
+    <string name="cancel_label">Cancel</string>
+    <string name="delete_label">Delete</string>
+    <string name="back_cd">Back</string>
+    <string name="edit_cd">Edit</string>
+    <string name="delete_cd">Delete</string>
+    <string name="collapse_cd">Collapse</string>
+    <string name="expand_cd">Expand</string>
+    <string name="mark_complete">Mark Complete</string>
+    <string name="mark_incomplete_cd">Mark incomplete</string>
+    <string name="add_new_task">Add New Task</string>
+
+    <!-- Home screen -->
+    <string name="home_headline">What\'s your priority?</string>
+    <string name="home_all_done_title">All done for today!</string>
+    <string name="home_all_done_subtitle">You\'ve cleared your list. Outstanding work.</string>
+    <string name="stat_done_today">Done today</string>
+    <string name="stat_day_streak">day streak</string>
+    <string name="stat_remaining">remaining</string>
+    <string name="hero_next_up">NEXT UP</string>
+    <string name="subtasks_label">Subtasks</string>
+
+    <!-- Timer card -->
+    <string name="timer_no_active">No active timer</string>
+    <string name="timer_status_running">RUNNING</string>
+    <string name="timer_status_paused">PAUSED</string>
+    <string name="timer_start_cd">Start timer</string>
+    <string name="timer_pause_cd">Pause timer</string>
+    <string name="timer_resume_cd">Resume timer</string>
+    <string name="timer_stop_cd">Stop timer</string>
+
+    <!-- All Tasks screen -->
+    <string name="all_tasks_title">All Tasks</string>
+    <string name="search_tasks_hint">Search tasks\u2026</string>
+    <string name="filter_all">All</string>
+    <string name="filter_overdue">Overdue</string>
+    <string name="filter_today">Today</string>
+    <string name="filter_this_week">This Week</string>
+    <string name="filter_total">Total</string>
+    <string name="empty_no_tasks">No tasks yet!</string>
+    <string name="empty_no_tasks_hint">Time to add some tasks or enjoy your free time!</string>
+    <string name="empty_filter">No tasks in this filter</string>
+    <string name="empty_filter_hint">Try a different filter or add new tasks.</string>
+    <string name="empty_search_hint">Try a different search term.</string>
+    <string name="delete_task_title">Delete task?</string>
+
+    <!-- Stats / History screen -->
+    <string name="stats_title">History &amp; Stats</string>
+    <string name="stat_completed">Completed</string>
+    <string name="stat_total_tasks">total tasks</string>
+    <string name="stat_streak">Streak</string>
+    <string name="stat_days">days</string>
+    <string name="stat_time_spent">Time Spent</string>
+    <string name="stat_using_timer">using timer</string>
+    <string name="stat_avg_time">Avg Time</string>
+    <string name="stat_days_to_complete">days to complete</string>
+    <string name="stat_this_week">This Week</string>
+    <string name="stat_by_category">By Category</string>
+    <string name="stat_recently_completed">Recently Completed</string>
+
+    <!-- Smart Plan screen -->
+    <string name="smart_plan_title">Smart Plan</string>
+    <string name="smart_plan_available_time">Available time</string>
+    <string name="smart_plan_focus_category">Focus category</string>
+    <string name="smart_plan_balance">Balance across categories</string>
+    <string name="smart_plan_generate">Generate Plan</string>
+    <string name="smart_plan_no_tasks">No tasks fit the selected criteria.</string>
+    <string name="smart_plan_result_header">Your Plan</string>
+    <string name="smart_plan_clear_cd">Clear plan</string>
+
+    <!-- Smart Plan time slot labels (also used as internal keys) -->
+    <string name="time_slot_morning">Morning (2 hours)</string>
+    <string name="time_slot_afternoon">Afternoon (3 hours)</string>
+    <string name="time_slot_evening">Evening (2 hours)</string>
+    <string name="time_slot_full_day">Full Day (8 hours)</string>
+
+    <!-- Settings screen -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="notif_task_reminders_label">Task reminders</string>
+    <string name="notif_task_reminders_desc_ui">Notifications for scheduled task reminders</string>
+    <string name="notif_inactivity_label">Inactivity alerts</string>
+    <string name="notif_inactivity_desc_ui">Reminder when you haven\'t opened the app for 2+ days</string>
+    <string name="settings_legal">Legal</string>
+    <string name="privacy_policy_label">Privacy Policy</string>
+    <string name="settings_data">Data</string>
+    <string name="action_clear_completed">Clear completed tasks</string>
+    <string name="action_delete_all_incomplete">Delete all tasks</string>
+    <string name="action_full_reset">Full reset</string>
+    <string name="action_full_reset_desc">Permanently deletes all tasks and clears all app data. Use this to exercise your right to data deletion.</string>
+
+    <!-- Settings confirmation dialogs -->
+    <string name="dialog_clear_completed_title">Clear completed tasks?</string>
+    <string name="dialog_delete_tasks_title">Delete all tasks?</string>
+    <string name="dialog_full_reset_title">Full reset?</string>
+
+    <!-- Settings footer -->
+    <string name="app_version_footer">Prioritise  •  v1.0</string>
+
+    <!-- Common button labels -->
+    <string name="ok_label">OK</string>
+    <string name="action_reset">Reset</string>
+
+    <!-- Priority labels -->
+    <string name="priority_high">High</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_low">Low</string>
+
+    <!-- Task form - screen header -->
+    <string name="form_screen_edit_title">Edit Task</string>
+    <string name="form_screen_new_title">New Task</string>
+    <string name="form_screen_edit_subtitle">Update the details below</string>
+    <string name="form_screen_new_subtitle">Fill in the details below</string>
+
+    <!-- Task form - section headers -->
+    <string name="form_section_task">Task</string>
+    <string name="form_section_category">Category</string>
+    <string name="form_section_priority">Priority</string>
+    <string name="form_section_schedule">Schedule</string>
+    <string name="form_section_subtasks">Subtasks</string>
+
+    <!-- Task form - task fields -->
+    <string name="form_task_title_placeholder">What needs to be done?</string>
+    <string name="form_task_desc_placeholder">Add details, notes, or context\u2026 (optional)</string>
+
+    <!-- Task form - schedule / due date -->
+    <string name="form_due_date_label">Due Date</string>
+    <string name="form_due_date_optional">Optional</string>
+    <string name="form_clear_date_cd">Clear date</string>
+    <string name="form_set_date">Set date</string>
+
+    <!-- Task form - reminder -->
+    <string name="form_reminder_label">Reminder</string>
+    <string name="form_reminder_no_reminder">No reminder</string>
+    <string name="form_reminder_set_date_first">Set a due date first</string>
+    <string name="form_reminder_requires_date">A due date is required to set a reminder.</string>
+    <string name="form_reminder_past_warning">Reminder time is in the past and will not fire.</string>
+    <string name="form_reminder_time_dialog_title">Set Reminder Time</string>
+
+    <!-- Task form - duration -->
+    <string name="form_duration_label">Duration</string>
+    <string name="form_duration_custom">Custom</string>
+    <string name="form_duration_minutes_hint">Enter minutes e.g. 45, 90, 180</string>
+    <string name="form_duration_min_suffix">min</string>
+
+    <!-- Task form - recurrence -->
+    <string name="form_repeat_label">Repeating Task</string>
+    <string name="form_does_not_repeat">Does not repeat</string>
+    <string name="form_repeat_type_header">Repeat</string>
+    <string name="form_repeat_every_header">Every</string>
+    <string name="form_interval_decrease_cd">Decrease interval</string>
+    <string name="form_interval_increase_cd">Increase interval</string>
+    <string name="form_recurring_requires_date">Recurring tasks require a due date to set the start.</string>
+
+    <!-- Task form - subtasks -->
+    <string name="form_subtask_add_cd">Add subtask</string>
+    <string name="form_subtask_add_label">Add</string>
+    <string name="form_subtask_empty">No subtasks yet — tap Add to create one</string>
+    <string name="form_subtask_remove_cd">Remove subtask</string>
+
+    <!-- Task form - save / validation -->
+    <string name="form_save_changes">Save Changes</string>
+    <string name="form_create_task">Create Task</string>
+    <string name="form_title_required_hint">Give your task a title to continue</string>
+
+    <!-- Task form - discard dialog -->
+    <string name="form_discard_title">Discard changes?</string>
+    <string name="form_discard_message">Your unsaved changes will be lost.</string>
+    <string name="form_discard_confirm">Discard</string>
+    <string name="form_keep_editing">Keep editing</string>
+
+    <!-- Task form - subtask input -->
+    <string name="form_new_subtask_hint">New subtask\u2026</string>
+    <string name="form_confirm_cd">Confirm</string>
 </resources>

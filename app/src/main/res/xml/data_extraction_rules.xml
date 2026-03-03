@@ -1,19 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
--->
+<?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
+        <!--
+            WAL/SHM are SQLite transaction-log files. Restoring them alongside a
+            checkpointed DB snapshot corrupts the database. Exclude from cloud backup.
         -->
+        <exclude domain="database" path="task_database-wal" />
+        <exclude domain="database" path="task_database-shm" />
+
+        <!--
+            Timer prefs hold ephemeral service state (running task ID, start epoch).
+            Restoring to a cloud-backup target would render a phantom timer.
+        -->
+        <exclude domain="sharedpref" path="timer_prefs.xml" />
     </cloud-backup>
-    <!--
+
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <!-- WAL/SHM must also be excluded from device-to-device transfers. -->
+        <exclude domain="database" path="task_database-wal" />
+        <exclude domain="database" path="task_database-shm" />
+
+        <!--
+            Timer state is not meaningful on a new device where TimerService
+            has never run. Exclude to prevent a phantom timer on first launch.
+        -->
+        <exclude domain="sharedpref" path="timer_prefs.xml" />
     </device-transfer>
-    -->
 </data-extraction-rules>
